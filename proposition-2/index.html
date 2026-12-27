@@ -2,7 +2,60 @@
 <html lang="fr"><head><meta charset="utf-8"><title>Jiheje Style, prêt-à-porter dame</title>
 <meta name="description" content="Ensembles, drapés, vestes et gilets pour femmes. Choisissez votre tenue en ligne et commandez sur WhatsApp.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex">
-<link rel="icon" href="img/icone.png"><link rel="preload" href="font/jost.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/site.css"></head><body>
+<link rel="icon" href="img/icone.png"><link rel="preload" href="font/jost.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:Jost;src:url(font/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--encre:#1d1511;--gris:#6a5f58;--trait:#e2dcd6;--fond:#f4f2ef;--or:#b9862b;--bronze:#80490f;--marge:clamp(16px,3.6vw,60px)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--encre);font:400 17px/1.5 Jost,Futura,"Century Gothic",sans-serif;overflow-x:clip}
+img,video,svg{display:block;max-width:100%}img,video{height:auto}svg{fill:none}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}a{color:inherit}
+h1{font-weight:500;font-size:clamp(33px,4.3vw,68px);line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+h2{font-weight:500;font-size:clamp(31px,3.3vw,48px);line-height:1.1;letter-spacing:-.015em}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}[hidden]{display:none!important}
+.saut{position:fixed;top:-60px;left:12px;z-index:99;background:var(--encre);color:#fff;padding:12px 18px}.saut:focus{top:12px}
+.bouton{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 32px;background:var(--encre);color:#fff;font-weight:500;text-decoration:none;transition:background .2s}.bouton:hover{background:var(--bronze)}
+.bouton.large{width:100%}.bouton.creux{background:#fff;color:var(--encre);border:1.5px solid var(--encre)}.bouton.creux:hover{background:var(--encre);color:#fff}
+.rond{position:relative;width:46px;height:46px;display:grid;place-items:center;border-radius:50%}.rond:hover{background:var(--fond)}
+.rond svg,.bas svg,.fermer svg,.coeur svg{width:24px;height:24px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nb{position:absolute;top:2px;right:0;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--bronze);color:#fff;font:600 13px/20px Jost,sans-serif;text-align:center}.nb:empty{display:none}
+.tete{position:sticky;top:0;z-index:20;display:flex;align-items:center;height:72px;padding:0 var(--marge);background:#fff;border-bottom:1px solid var(--trait)}
+.logo img{width:132px}.menu{display:none}.outils{margin-left:auto;display:flex;align-items:center}
+.devise{min-height:44px;padding:0 8px;font-size:15px;font-weight:500;display:flex;align-items:center;gap:8px;white-space:nowrap}.devise span{color:var(--gris)}.devise span.on{color:var(--encre);text-decoration:underline;text-underline-offset:5px}
+.une{padding:26px 0 0}.mot{padding:0 var(--marge)}.mot p{margin:12px 0 20px;font-size:18px;color:var(--gris);max-width:30em}
+.trio{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:26px;padding:0 8px}.trio button:nth-child(3){display:none}.trio img{width:100%}
+.familles{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 8px;padding:56px 8px 0}.familles button{text-align:left}.familles img{width:100%}.familles span{display:block;padding:10px 4px 0;font-size:19px;font-weight:500}
+.familles button:hover span{text-decoration:underline;text-underline-offset:6px}
+.boutique{padding-top:72px;text-align:center}.titre{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:0 var(--marge);text-align:left}.titre p{color:var(--gris)}
+.filtres{display:grid;gap:10px;margin:20px 0 28px}.puces{display:flex;gap:8px;overflow-x:auto;padding:4px var(--marge);scrollbar-width:none}.puces::-webkit-scrollbar{display:none}
+.puces button{flex:none;min-height:44px;padding:0 18px;border:1px solid var(--trait);border-radius:22px;font-size:16px}.puces button:hover{border-color:var(--encre)}.puces [aria-pressed=true]{background:var(--encre);border-color:var(--encre);color:#fff}
+.teintes button{padding:0;width:44px;height:44px;display:grid;place-items:center;border:2px solid transparent;border-radius:50%}.teintes i{width:28px;height:28px;border-radius:50%;box-shadow:0 0 0 1px rgba(29,21,17,.25)}.teintes [aria-pressed=true]{background:none;border-color:var(--encre)}
+.grille{display:flex;gap:8px;padding:0 8px;text-align:left}.grille>div{flex:1;display:grid;gap:30px;align-content:start}
+.carte{position:relative}.vue{display:block;width:100%;background:var(--fond)}.vue img{width:100%}
+.carte h3{font-size:16px;font-weight:400;line-height:1.3;padding:10px 4px 0;text-wrap:balance}.carte p{padding:2px 4px 0;font-weight:600}
+.plus{min-height:44px;padding:0 4px;font-size:15px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--or);text-decoration-thickness:2px}.plus:hover{color:var(--bronze)}
+.coeur{position:absolute;top:4px;right:4px;width:44px;height:44px;display:grid;place-items:center}.coeur svg{fill:#fff}.coeur[aria-pressed=true] svg{fill:var(--bronze);stroke:var(--bronze)}
+#suite{margin-top:40px}.vide{padding:20px;display:grid;gap:20px;justify-items:center}
+.video{margin-top:88px;padding:64px 0;background:var(--fond)}.fleches{display:none}.piste{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:24px var(--marge) 0;scroll-padding-inline:var(--marge);scrollbar-width:none}.piste::-webkit-scrollbar{display:none}
+.passage{flex:none;width:64vw;max-width:290px;scroll-snap-align:start;text-align:left}.passage video{width:100%;aspect-ratio:9/16}.passage span{display:block;padding-top:10px;font-weight:500}
+.commander{padding:80px var(--marge)}.commander ol{display:grid;gap:26px;margin-top:28px}.commander li{border-top:2px solid var(--or);padding-top:16px}.commander h3{font-size:22px;font-weight:500}.commander li p{color:var(--gris);max-width:26em}.livraison{margin-top:40px;font-size:20px;font-weight:500}
+.pied{background:var(--encre);color:#fff;padding:64px var(--marge) 110px;text-align:center}.pied>img{width:min(300px,76%);margin-inline:auto}.cols{display:grid;justify-items:center;gap:28px;margin-top:28px}.devise-marque{font-size:22px}
+.reseaux{display:flex;gap:14px}.reseaux a{width:54px;height:54px;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.38);border-radius:50%}.reseaux a:hover{background:#fff;color:var(--encre)}.reseaux svg{width:25px;height:25px;fill:currentColor}
+.liens{display:flex;flex-wrap:wrap;justify-content:center;gap:0 26px}.liens a{display:flex;align-items:center;min-height:44px;text-decoration:none}.signature{margin-top:36px;padding-top:22px;border-top:1px solid rgba(255,255,255,.22)}.signature a{font-weight:600;text-underline-offset:5px}
+.bas{position:fixed;inset:auto 0 0;z-index:19;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--trait);padding-bottom:env(safe-area-inset-bottom)}.bas>*{position:relative;display:grid;justify-items:center;gap:2px;padding:9px 0 8px;font-size:14px;font-weight:500;line-height:1.2;text-decoration:none}.bas .nb{top:3px;right:calc(50% - 26px)}
+dialog{border:0;padding:0;color:inherit;max-width:none;max-height:none;margin:0;background:#fff;overscroll-behavior:contain}dialog::backdrop{background:rgba(29,21,17,.55)}
+.tiroir,.fiche{position:fixed;inset:0 0 0 auto;width:100%;height:100%;overflow-y:auto}.tiroir{padding:22px 20px 40px;max-width:480px}.tiroir h2{margin-bottom:22px}
+.fermer{position:sticky;top:0;z-index:3;float:right;width:48px;height:48px;display:grid;place-items:center;background:#fff;border-radius:50%}.fiche .fermer{position:fixed;top:14px;right:14px;float:none}
+.ligne{display:grid;grid-template-columns:88px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--trait)}.ligne h3{font-size:18px;font-weight:500;line-height:1.25}.qte{display:flex;align-items:center;gap:4px;margin-top:4px}.qte button{width:44px;height:44px;border:1px solid var(--trait);font-size:20px}.qte b{min-width:32px;text-align:center}.qte .retire,.qte .lien,.lien{border:0;width:auto;padding:0 10px;min-height:44px;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+form{border-top:1px solid var(--trait);padding-top:16px}form label,.corps label{display:block;font-weight:500;margin:14px 0 6px}input,select{width:100%;min-height:52px;padding:0 14px;border:1px solid #9c918a;background:#fff;border-radius:0}
+.total{display:flex;justify-content:space-between;align-items:baseline}.total strong{font-size:26px}.erreur{color:#a3170f;font-weight:500;min-height:26px;padding-top:6px}.note{font-size:16px;margin-top:14px;color:var(--gris)}
+.fiche{max-width:1080px}.scene{background:var(--fond)}.scene>*{margin:auto;width:100%;max-height:82svh;object-fit:contain}.corps{padding:26px 20px 40px}.corps .tarif{display:block;font-size:24px;margin:10px 0}.corps .bouton{margin-top:18px}
+.aussi h3{padding:0 20px}.aussi>h3{font-size:24px;font-weight:500;padding-bottom:14px}.aussi .carte h3{padding:10px 4px 0}.rail{display:flex;gap:10px;overflow-x:auto;padding:0 20px 40px}.rail .carte{flex:none;width:200px}
+.annonce{position:fixed;left:50%;bottom:92px;z-index:60;translate:-50% 30px;opacity:0;background:var(--encre);color:#fff;padding:14px 22px;pointer-events:none;transition:.3s;white-space:nowrap}.annonce.vu{opacity:1;translate:-50% 0}
+@media(min-width:700px){.trio{grid-template-columns:repeat(3,1fr)}.trio button:nth-child(3){display:block}.familles{grid-template-columns:repeat(4,1fr)}.grille,.trio,.familles{gap:18px;padding-inline:var(--marge)}.commander ol{grid-template-columns:repeat(3,1fr);gap:36px}.duo{display:grid;grid-template-columns:1fr 1fr}.corps{padding:90px 44px 40px}.fleches{display:flex}}
+@media(min-width:1000px){.bas{display:none}.pied{padding-bottom:64px}.tete{height:88px}.logo img{width:170px}.menu{display:flex;gap:8px;margin-left:44px}.menu a{padding:12px 14px;text-decoration:none}.menu a:hover{text-decoration:underline;text-underline-offset:7px}
+.une{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);align-items:center;padding:28px 0 0}.mot{padding-right:44px}.mot p{margin:20px 0 30px;font-size:20px}.trio{margin:0;gap:12px;padding:0 var(--marge) 0 0}
+.filtres{display:flex;flex-wrap:wrap;gap:12px 40px;padding:0 var(--marge)}.puces{padding:4px 0;overflow:visible}.carte h3{font-size:18px}.annonce{bottom:32px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
 <a class="saut" href="#boutique">Aller à la boutique</a>
 <header class="tete"><a class="logo" href="#accueil" aria-label="Jiheje Style, accueil"><img src="img/logo.webp" width="528" height="203" alt="Jiheje Style, prêt-à-porter dame"></a>
 <nav class="menu" aria-label="Sections"><a href="#boutique">La boutique</a><a href="#video">En vidéo</a><a href="#commander">Commander</a></nav><div class="outils">
@@ -17,10 +70,10 @@
     <p>Ensembles, drapés, vestes et gilets pour femmes. Choisissez en ligne, commandez sur WhatsApp.</p>
     <a class="bouton" href="#boutique">Voir les tenues</a>
   </div>
-  <div class="trio"><button type="button" data-tenue="5463" aria-label="Voir : Ensemble bleu à volants, porté"><img src="g/5463.webp" width="540" height="960" alt="Ensemble bleu à volants, porté" fetchpriority="high"></button><button type="button" data-tenue="1483" aria-label="Voir : Ensemble orange à motifs, porté"><img src="g/1483.webp" width="540" height="960" alt="Ensemble orange à motifs, porté" fetchpriority="high"></button><button type="button" data-tenue="6682" aria-label="Voir : Ensemble fuchsia à foulard, porté"><img src="g/6682.webp" width="540" height="960" alt="Ensemble fuchsia à foulard, porté" ></button></div>
+  <div class="trio"><button type="button" data-tenue="5463" aria-label="Voir : Ensemble bleu à volants, porté"><img src="s/5463.webp" style="background:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAwAgCdASoIAA4ABIByJQBOhxAAKnhM/3T8AAD9veQpJsu74fPiZ875nnIKUbY3l+DP8PYqK9RStkPi7yJnKILNGNrENsgA) 0/100% 100%" width="540" height="960" alt="Ensemble bleu à volants, porté" fetchpriority="high"></button><button type="button" data-tenue="1483" aria-label="Voir : Ensemble orange à motifs, porté"><img src="s/1483.webp" style="background:url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoIAA4ABIByJYgCdAD6iU2MgAD+kVYa+sPWbG7p9MgIDlQ7l8xH7oDYgNoLUE//v7VJnbgVjNnvjIUe0mXjoyoAAAA=) 0/100% 100%" width="540" height="960" alt="Ensemble orange à motifs, porté" fetchpriority="high"></button><button type="button" data-tenue="6682" aria-label="Voir : Ensemble fuchsia à foulard, porté"><img src="s/6682.webp" style="background:url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoIAA4ABIByJbACdADZll8LmAD+50/FBoDNsaDN6vwg0wjBNfgqbVRzROL9Xi/ajQB0pTSFEYI1nij8SoMs2WrQAAA=) 0/100% 100%" width="540" height="960" alt="Ensemble fuchsia à foulard, porté" ></button></div>
 </section>
 <section class="familles" id="familles" aria-label="Choisir par coupe">
-  <button type="button" data-famille="ensemble"><img src="g/8756.webp" width="1080" height="1080" alt="" loading="lazy"><span>Ensembles</span></button><button type="button" data-famille="drape"><img src="g/9115.webp" width="1080" height="1080" alt="" loading="lazy"><span>Drapés</span></button><button type="button" data-famille="veste"><img src="g/9135.webp" width="1080" height="1080" alt="" loading="lazy"><span>Vestes et gilets</span></button><button type="button" data-famille="salopette"><img src="g/3536.webp" width="1080" height="1080" alt="" loading="lazy"><span>Salopettes</span></button>
+  <button type="button" data-famille="ensemble"><img src="s/8756.webp" style="background:url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoOAA4ABIByJbACdAEHSCqAK4AAAOGaunBKNi8pWGz54jb7MY9ofjfMLPFwySDonU8UWmncdfH6U7LU4iYzhp+Ftpzu48wZ8yrtnLIOXIAAAA==) 0/100% 100%" width="1080" height="1080" alt="" loading="lazy"><span>Ensembles</span></button><button type="button" data-famille="drape"><img src="s/9115.webp" style="background:url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoOAA4ABIByJbAAAjAEfGqCAAD9+HKHYw4Ed70zeEnsS1VOE10nyInl1/T4oaezJc2PmtC4KcVok9S99/2nEkzOoUd6OAAA) 0/100% 100%" width="1080" height="1080" alt="" loading="lazy"><span>Drapés</span></button><button type="button" data-famille="veste"><img src="s/9135.webp" style="background:url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoOAA4ABIByJQBYdiIOonuAcUAA9rvWqsAmYxZBYxoKEsQyIK6B/o7r4VS20OXD1oZxeJuQyW2pl7cgWYviItZmCQSOSoQAAAA=) 0/100% 100%" width="1080" height="1080" alt="" loading="lazy"><span>Vestes et gilets</span></button><button type="button" data-famille="salopette"><img src="s/3536.webp" style="background:url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAgCdASoOAA4ABIByJbAC7ADdKMbfyZ6AAP37ocQdf9lYVLVbPyYpe4NayYdd+9v2dDY3v5M0ri+g/1v+ePOWurIFaYuNsqyNFcwb3AA=) 0/100% 100%" width="1080" height="1080" alt="" loading="lazy"><span>Salopettes</span></button>
 </section>
 <section class="boutique" id="boutique">
   <div class="titre"><h2>La boutique</h2><p id="compte" aria-live="polite"></p></div>
@@ -76,4 +129,4 @@
 </dialog>
 <div class="annonce" id="annonce" role="status"></div>
 
-<script>window.BASE="https://cdn.jsdelivr.net/gh/zoubgakmbdieudonne/jiheje-style@710af3a6da1924bc9bf5c89dabd1b2c467beb6b1/proposition-2/"</script><script src="js/data.js"></script><script src="js/app.js"></script></body></html>
+<script defer src="js/data.js"></script><script defer src="js/app.js"></script></body></html>

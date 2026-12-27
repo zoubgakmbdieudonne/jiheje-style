@@ -1,5 +1,5 @@
 {
-const B = window.BASE || '', V = window.BASE ? window.BASE.replace('proposition-2/', '') : '../';
+const B = '';
 const $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)];
 const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const tenue = id => TENUES.find(t => t.id === id);
@@ -15,7 +15,7 @@ const argent = f => devise === 'e'
 const COEUR = '<svg viewBox="0 0 24 24"><path d="M12 20.5C5 15.8 2.8 12.3 2.8 8.9A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9.2 2.3c0 3.4-2.2 6.9-9.2 11.6Z"/></svg>';
 
 /* Chaque photo garde ses vraies proportions : rien n'est recadré */
-const image = (t, grand) => { const [w, h] = DIM[t.id]; return `<img src="${B}${grand ? 'g' : 'p'}/${t.id}.webp" width="${w}" height="${h}" alt="${t.nom}" loading="lazy" decoding="async">` };
+const image = (t, grand) => { const [w, h] = DIM[t.id]; return `<img src="${grand ? 'g' : 's'}/${t.id}.webp" width="${w}" height="${h}" alt="${t.nom}" loading="${grand ? 'eager' : 'lazy'}" decoding="async" style="background:url(${grand ? `s/${t.id}.webp` : `data:image/webp;base64,${FLOU[t.id]}`}) 0/100% 100%">` };
 const carte = t => `<article class="carte"><button class="vue" type="button" data-tenue="${t.id}" aria-label="Voir : ${t.nom}">${image(t)}</button>
   <button class="coeur" type="button" data-coeur="${t.id}" aria-pressed="${favoris.includes(t.id)}" aria-label="Garder en favori : ${t.nom}">${COEUR}</button>
   <h3>${t.nom}</h3><p data-prix="${TARIF}">${argent(TARIF)}</p><button class="plus" type="button" data-plus="${t.id}">Ajouter au panier</button></article>`;
@@ -43,9 +43,13 @@ addEventListener('resize', () => { if (nbCol() !== col) { col = nbCol(); rayon()
 $('#familles').onclick = e => { const b = e.target.closest('[data-famille]'); if (!b) return; type = b.dataset.famille; moment = teinte = ''; nombre = 16; rayon(); $('#boutique').scrollIntoView() };
 
 /* Tenues filmées */
-const oeil = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => { if (isIntersecting && !calme) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}) } else v.pause() }), { threshold: .6 });
-$('#piste').innerHTML = TENUES.filter(t => t.video === 1).map(t => `<button class="passage" type="button" data-tenue="${t.id}"><video data-src="${V}vid/${t.id}.mp4" poster="${B}p/${t.id}.webp" width="540" height="960" muted loop playsinline preload="none"></video><span>${t.nom}</span></button>`).join('');
+const reseau = navigator.connection, lent = !!reseau && (reseau.saveData || /2g|3g/.test(reseau.effectiveType || ''));
+/* Une vidéo ne charge que si l'on s'arrête dessus, jamais sur un réseau lent */
+const oeil = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => { clearTimeout(v.attente); if (isIntersecting && !calme && !lent) v.attente = setTimeout(() => { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}) }, 500); else v.pause() }), { threshold: .8 });
+$('#piste').innerHTML = TENUES.filter(t => t.video === 1).map(t => `<button class="passage" type="button" data-tenue="${t.id}"><video data-src="v/${t.id}.mp4" data-poster="s/${t.id}.webp" style="background:url(data:image/webp;base64,${FLOU[t.id]}) 0/100% 100%" width="540" height="960" muted loop playsinline preload="none"></video><span>${t.nom}</span></button>`).join('');
 $$('video[data-src]').forEach(v => oeil.observe(v));
+const affiche = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.poster = e.target.dataset.poster; affiche.unobserve(e.target) } }), { rootMargin: '600px' });
+$$('video[data-poster]').forEach(v => affiche.observe(v));
 const pas = s => $('#piste').scrollBy({ left: s * $('.passage').offsetWidth * 2, behavior: calme ? 'auto' : 'smooth' });
 $('#defPrec').onclick = () => pas(-1); $('#defSuiv').onclick = () => pas(1);
 
@@ -53,7 +57,7 @@ $('#defPrec').onclick = () => pas(-1); $('#defSuiv').onclick = () => pas(1);
 let retour = '';
 const ouvrirTenue = id => {
   const t = tenue(id), f = $('#fiche'), autres = TENUES.filter(x => x.id !== id && x.type === t.type).slice(0, 6);
-  $('#ficheCorps').innerHTML = `<div class="duo"><div class="scene">${t.video ? `<video src="${V}vid/${id}.mp4" poster="${B}g/${id}.webp" width="540" height="960" muted loop playsinline ${calme ? 'controls' : 'autoplay'}></video>` : image(t, 1)}</div>
+  $('#ficheCorps').innerHTML = `<div class="duo"><div class="scene">${t.video ? `<video src="v/${id}.mp4" poster="s/${id}.webp" width="540" height="960" muted loop playsinline ${calme ? 'controls' : 'autoplay'}></video>` : image(t, 1)}</div>
     <div class="corps"><h2 id="ficheNom">${t.nom}</h2><strong class="tarif" data-prix="${TARIF}">${argent(TARIF)}</strong><p>${t.d}</p>
     <label for="taille">Votre taille habituelle</label><select id="taille"><option value="à conseiller">Je ne sais pas, conseillez-moi</option>${[36, 38, 40, 42, 44, 46, 48].map(n => `<option>${n}</option>`).join('')}</select>
     <button class="bouton large" type="button" data-ajoute="${id}">Ajouter au panier</button>
