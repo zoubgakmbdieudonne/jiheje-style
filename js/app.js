@@ -1,4 +1,5 @@
 {
+const B = window.BASE || '';
 const $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)];
 const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const tenue = id => TENUES.find(t => t.id === id);
@@ -16,11 +17,11 @@ const argent = f => devise === 'e'
 const COEUR = '<svg viewBox="0 0 24 24"><path d="M12 20.5C5 15.8 2.8 12.3 2.8 8.9A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9.2 2.3c0 3.4-2.2 6.9-9.2 11.6Z"/></svg>';
 const flou = i => `url(data:image/webp;base64,${FLOUS[i][2]})`;
 /* Petite photo d'abord, grande photo seulement dans la fiche et les grandes cartes. Un aperçu flou tient la place pendant le chargement. */
-const image = (t, grand) => { const [w, h] = FLOUS[t.id], src = !grand ? `p/${t.id}.webp` : t.video ? `vid/${t.id}.webp` : `img/${t.id}.webp`;
+const image = (t, grand) => { const [w, h] = FLOUS[t.id], src = !grand ? `${B}p/${t.id}.webp` : t.video ? `${B}vid/${t.id}.webp` : `${B}img/${t.id}.webp`;
   return `<img class="${t.video || t.cadre ? 'plein' : 'piece'}" src="${src}" width="${w}" height="${h}" alt="" loading="lazy" decoding="async" data-flou style="background-image:${flou(t.id)}">` };
 document.addEventListener('load', e => { const i = e.target; if (i.tagName === 'IMG' && 'flou' in i.dataset) i.style.backgroundImage = '' }, true);
 /* Réseau instable : une image qui échoue est redemandée trois fois */
-document.addEventListener('error', e => { const i = e.target; if (i.tagName !== 'IMG') return; const n = +(i.dataset.essai || 0); if (n < 3) { i.dataset.essai = n + 1; setTimeout(() => { i.src = i.src.split('?')[0] + '?r=' + (n + 1) }, 1200 * (n + 1)) } }, true);
+document.addEventListener('error', e => { const i = e.target; if (i.tagName !== 'IMG') return; const n = +(i.dataset.essai || 0); if (n < 3) { i.dataset.essai = n + 1; setTimeout(() => { let u = i.src.split('?')[0]; if (n && B && u.startsWith(B)) u = u.slice(B.length); i.src = u + '?r=' + (n + 1) }, 1200 * (n + 1)) } }, true);
 const survol = matchMedia('(hover:hover)').matches, reseau = navigator.connection, lent = !!reseau && (reseau.saveData || /2g|3g/.test(reseau.effectiveType || ''));
 const carte = (t, grande) => `<article class="carte${t.coupe ? ' coupe' : ''}${grande ? ' grande' : ''}" style="--f:${t.fond || '#eceae8'}">
   <button class="vue" type="button" data-tenue="${t.id}" aria-label="Voir : ${t.nom}">${image(t, grande)}</button>
@@ -47,7 +48,7 @@ const podium = $('#accueil'), dame = $('#dame'); let actif = 0, occupe = false, 
 }
 $('#echantillons').innerHTML = PODIUM.map((p, i) => `<button type="button" aria-pressed="${!i}" data-pas="${i}" aria-label="${tenue(p.id).nom}"><img src="p/t${p.id}.webp" alt=""><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/></svg></button>`).join('');
 /* Les tenues à la une se préparent une par une, après la première */
-const pretes = {}, preparer = n => pretes[n] ||= Promise.all(['L', 'm'].map(k => { const i = new Image(); i.src = `img/${k}${PODIUM[n].id}.webp`; return i.decode().catch(() => {}) })).then(() => { pretes[n].fini = true });
+const pretes = {}, preparer = n => pretes[n] ||= Promise.all(['L', 'm'].map(k => { const i = new Image(); i.src = `${B}img/${k}${PODIUM[n].id}.webp`; return i.decode().catch(() => {}) })).then(() => { pretes[n].fini = true });
 addEventListener('load', async () => { for (let n = 1; n < PODIUM.length; n++) { await new Promise(f => setTimeout(f, 1500)); if (scrollY < innerHeight) await preparer(n) } });
 
 const montrer = n => {
@@ -81,7 +82,7 @@ podium.addEventListener('focusin', () => clearInterval(minuteur)); relancer();
 
 /* ---------- Défilé ---------- */
 const piste = $('#piste');
-piste.innerHTML = TENUES.filter(t => t.video === 1).map(t => `<button class="passage" type="button" data-tenue="${t.id}"><span class="cadre">${image(t)}<video data-src="vid/${t.id}.mp4" muted loop playsinline preload="none"></video></span><span class="nom"><span>${t.nom}</span><u>Voir</u></span></button>`).join('');
+piste.innerHTML = TENUES.filter(t => t.video === 1).map(t => `<button class="passage" type="button" data-tenue="${t.id}"><span class="cadre">${image(t)}<video data-src="${B}vid/${t.id}.mp4" muted loop playsinline preload="none"></video></span><span class="nom"><span>${t.nom}</span><u>Voir</u></span></button>`).join('');
 const pas = s => piste.scrollBy({ left: s * ($('.passage').offsetWidth + 26), behavior: calme ? 'auto' : 'smooth' });
 $('#defPrec').onclick = () => pas(-1); $('#defSuiv').onclick = () => pas(1);
 piste.onkeydown = e => { if (e.target === piste && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); pas(e.key === 'ArrowLeft' ? -1 : 1) } };
@@ -96,7 +97,7 @@ if (!calme) { // la tenue du centre avance, les autres reculent
 /* ---------- Boutique ---------- */
 let type = '', teinte = '';
 $('#types').innerHTML = `<button type="button" data-type="" aria-pressed="true">Tout voir</button>` + Object.entries(TYPES).map(([k, v]) => `<button type="button" data-type="${k}" aria-pressed="false">${v}</button>`).join('');
-$('#teintes').innerHTML = Object.entries(COULEURS).map(([k, [n, i]]) => `<button type="button" data-teinte="${k}" aria-pressed="false"><span><img src="p/${i}.webp" alt=""></span>${n}</button>`).join('');
+$('#teintes').innerHTML = Object.entries(COULEURS).map(([k, [n, i]]) => `<button type="button" data-teinte="${k}" aria-pressed="false"><span><img src="${B}p/${i}.webp" alt=""></span>${n}</button>`).join('');
 const rayon = () => {
   const l = TENUES.filter(t => (!type || t.type === type) && (!teinte || t.c.includes(teinte)));
   $('#grille').innerHTML = l.map((t, i) => carte(t, !type && !teinte && [0, 10, 19, 29, 38].includes(i))).join('');
@@ -110,7 +111,7 @@ const animer = () => { if (!calme) gsap.from('#grille .carte', { y: 40, opacity:
 $('#types').onclick = e => { const b = e.target.closest('button'); if (b) { type = b.dataset.type; if (!type) teinte = ''; rayon(); animer() } };
 $('#teintes').onclick = e => { const b = e.target.closest('button'); if (b) { teinte = teinte === b.dataset.teinte ? '' : b.dataset.teinte; rayon(); animer() } };
 $('#toutVoir').onclick = () => { type = teinte = ''; rayon(); animer() };
-$('#grille').addEventListener('pointerover', e => { const v = e.target.closest('.vue'); if (!v || v.contains(e.relatedTarget)) return; const r = v.getBoundingClientRect(); v.style.setProperty('--x', e.clientX - r.left + 'px'); v.style.setProperty('--y', e.clientY - r.top + 'px'); if (survol && !lent && e.pointerType === 'mouse') { const t = tenue(v.dataset.tenue); if (!v.dataset.riche) { v.dataset.riche = 1; if (t.video) v.insertAdjacentHTML('beforeend', `<video src="vid/${t.id}.mp4" muted loop playsinline></video>`); else if (!t.cadre) v.insertAdjacentHTML('afterbegin', `<img class="matiere" src="img/t${t.id}.webp" alt="">`) } if (!calme) $('video', v)?.play().catch(() => {}) } });
+$('#grille').addEventListener('pointerover', e => { const v = e.target.closest('.vue'); if (!v || v.contains(e.relatedTarget)) return; const r = v.getBoundingClientRect(); v.style.setProperty('--x', e.clientX - r.left + 'px'); v.style.setProperty('--y', e.clientY - r.top + 'px'); if (survol && !lent && e.pointerType === 'mouse') { const t = tenue(v.dataset.tenue); if (!v.dataset.riche) { v.dataset.riche = 1; if (t.video) v.insertAdjacentHTML('beforeend', `<video src="${B}vid/${t.id}.mp4" muted loop playsinline></video>`); else if (!t.cadre) v.insertAdjacentHTML('afterbegin', `<img class="matiere" src="img/t${t.id}.webp" alt="">`) } if (!calme) $('video', v)?.play().catch(() => {}) } });
 $('#grille').addEventListener('pointerout', e => { const v = e.target.closest('.vue'); if (v && !v.contains(e.relatedTarget)) $('video', v)?.pause() });
 
 /* ---------- Moments ---------- */
@@ -122,7 +123,7 @@ $('#choix').onclick = e => { const b = e.target.closest('button'); if (!b) retur
 let retour = '';
 const ouvrirTenue = id => {
   const t = tenue(id), f = $('#fiche'), autres = TENUES.filter(x => x.id !== id && x.o.some(o => t.o.includes(o))).slice(0, 6);
-  $('#ficheCorps').innerHTML = `<div class="duo"><div class="scene${t.coupe ? ' coupe' : ''}" style="--f:${t.fond || '#eceae8'}">${t.video ? `<video src="vid/${id}.mp4" poster="p/${id}.webp" muted loop playsinline ${calme ? 'controls' : 'autoplay'}></video>` : image(t, 1)}<button class="loupe" type="button" aria-pressed="false" aria-label="Agrandir le tissu"><img src="img/t${id}.webp" alt="Détail du tissu"></button></div>
+  $('#ficheCorps').innerHTML = `<div class="duo"><div class="scene${t.coupe ? ' coupe' : ''}" style="--f:${t.fond || '#eceae8'}">${t.video ? `<video src="${B}vid/${id}.mp4" poster="${B}p/${id}.webp" muted loop playsinline ${calme ? 'controls' : 'autoplay'}></video>` : image(t, 1)}<button class="loupe" type="button" aria-pressed="false" aria-label="Agrandir le tissu"><img src="img/t${id}.webp" alt="Détail du tissu"></button></div>
     <div><div class="corps"><h2 id="ficheNom">${t.nom}</h2><strong class="tarif" data-prix="${TARIF}">${argent(TARIF)}</strong><p>${t.d}</p>
     <label for="taille">Votre taille habituelle</label><select id="taille"><option value="à conseiller">Je ne sais pas, conseillez-moi</option>${[36, 38, 40, 42, 44, 46, 48].map(n => `<option>${n}</option>`).join('')}</select>
     <button class="bouton large" type="button" data-ajoute="${id}">Ajouter au panier</button>
