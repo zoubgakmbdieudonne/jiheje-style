@@ -48,13 +48,13 @@ const podium = $('#accueil'), dame = $('#dame'); let actif = 0, occupe = false, 
 }
 $('#echantillons').innerHTML = PODIUM.map((p, i) => `<button type="button" aria-pressed="${!i}" data-pas="${i}" aria-label="${tenue(p.id).nom}"><img src="${B}p/t${p.id}.webp" alt=""><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/></svg></button>`).join('');
 /* Les tenues à la une se préparent une par une, après la première */
-const pretes = {}, preparer = n => pretes[n] ||= Promise.all(['L', 'm'].map(k => { const i = new Image(); i.src = `${B}img/${k}${PODIUM[n].id}.webp`; return i.decode().catch(() => {}) })).then(() => { pretes[n].fini = true });
+const pretes = {}, preparer = n => pretes[n] ||= Promise.all(['L', 'm'].map(k => { const i = new Image(); i.src = k === 'L' ? `${B}vid/${PODIUM[n].id}.webp` : `${B}img/m${PODIUM[n].id}.webp`; return i.decode().catch(() => {}) })).then(() => { pretes[n].fini = true });
 addEventListener('load', async () => { for (let n = 1; n < PODIUM.length; n++) { await new Promise(f => setTimeout(f, 700)); if (scrollY < innerHeight) await preparer(n) } });
 
 const montrer = n => {
   n = (n + PODIUM.length) % PODIUM.length; if (n === actif || occupe) return;
   const sens = n > actif ? 1 : -1, p = PODIUM[n], t = tenue(p.id), avant = $('img', dame), apres = new Image();
-  actif = n; occupe = true; apres.src = `${B}img/L${p.id}.webp`; apres.alt = t.nom + ', porté';
+  actif = n; occupe = true; apres.src = `${B}vid/${p.id}.webp`; apres.alt = t.nom + ', porté';
   $$('#echantillons button').forEach((b, i) => b.setAttribute('aria-pressed', i === n));
   $$('[id$="-b"] image').forEach(i => i.setAttribute('href', `${B}img/m${p.id}.webp`));
   const fin = () => { $$('[id$="-a"] image').forEach(i => i.setAttribute('href', `${B}img/m${p.id}.webp`)); gsap.set('.volet', { attr: { transform: 'scale(1 0)' } }); avant.remove(); occupe = false };
@@ -62,12 +62,12 @@ const montrer = n => {
     dame.append(apres); $('meta[name=theme-color]').content = p.fond;
     const ecrire = () => { $('#textePodium h2').textContent = t.nom; $('#textePodium .desc').textContent = t.d };
     if (calme) { podium.style.setProperty('--champ', p.fond); ecrire(); return fin() }
-    const o = { v: 0 }, volets = $$('#lettres svg').map(s => $$('.volet', s)), l = innerWidth * .5;
+    const o = { v: 0 }, volets = $$('#lettres svg').map(s => $$('.volet', s)), l = dame.offsetWidth;
     gsap.timeline({ onComplete: fin })
       .to(podium, { '--champ': p.fond, duration: .9, ease: 'power2.inOut' }, 0)
       .to(o, { v: 1, duration: 1.15, ease: 'none', onUpdate() { volets.forEach(vs => vs.forEach((r, i) => { const e = gsap.parseEase('power3.inOut')(gsap.utils.clamp(0, 1, (o.v * 1.6 - i * .12))); r.setAttribute('transform', `scale(1 ${e})`) })) } }, 0)
-      .to(avant, { x: -l * sens, rotation: -5 * sens, opacity: 0, duration: .6, ease: 'power3.in' }, 0)
-      .fromTo(apres, { x: l * sens, rotation: 6 * sens, opacity: 0 }, { x: 0, rotation: 0, opacity: 1, duration: .95, ease: 'power3.out' }, .38)
+      .to(avant, { x: -l * sens, duration: .95, ease: 'power3.inOut' }, .1)
+      .fromTo(apres, { x: l * sens }, { x: 0, duration: .95, ease: 'power3.inOut' }, .1)
       .to('#textePodium', { y: 16, opacity: 0, duration: .25, onComplete: ecrire }, .1)
       .to('#textePodium', { y: 0, opacity: 1, duration: .5, ease: 'power3.out' }, .6)
       .to('#lettres .couture', { strokeDashoffset: '-=82', duration: 1.3, ease: 'power2.out' }, 0);
@@ -98,9 +98,13 @@ if (!calme) { // la tenue du centre avance, les autres reculent
 let type = '', teinte = '';
 $('#types').innerHTML = `<button type="button" data-type="" aria-pressed="true">Tout voir</button>` + Object.entries(TYPES).map(([k, v]) => `<button type="button" data-type="${k}" aria-pressed="false">${v}</button>`).join('');
 $('#teintes').innerHTML = Object.entries(COULEURS).map(([k, [n, i]]) => `<button type="button" data-teinte="${k}" aria-pressed="false"><span><img src="${B}p/${i}.webp" alt=""></span>${n}</button>`).join('');
+const nbCol = () => innerWidth >= 1000 ? 4 : innerWidth >= 760 ? 3 : 2; let col = nbCol();
+addEventListener('resize', () => { if (nbCol() !== col) { col = nbCol(); rayon() } });
 const rayon = () => {
   const l = TENUES.filter(t => (!type || t.type === type) && (!teinte || t.c.includes(teinte)));
-  $('#grille').innerHTML = l.map((t, i) => carte(t, !type && !teinte && [0, 10, 19, 29, 38].includes(i))).join('');
+const h = Array(col).fill(0), c = h.map(() => '');
+  l.forEach(t => { const i = h.indexOf(Math.min(...h)), [w, hh] = FLOUS[t.id]; c[i] += carte(t); h[i] += hh / w + .4 });
+  $('#grille').innerHTML = c.map(x => `<div>${x}</div>`).join('');
   $('#compte').textContent = l.length > 1 ? `${l.length} tenues, choisies par coupe ou par tissu.` : l.length ? 'Une tenue correspond.' : '';
   $('#vide').hidden = l.length > 0;
   $$('[data-type]').forEach(b => b.setAttribute('aria-pressed', b.dataset.type === type));
@@ -123,7 +127,7 @@ $('#choix').onclick = e => { const b = e.target.closest('button'); if (!b) retur
 let retour = '';
 const ouvrirTenue = id => {
   const t = tenue(id), f = $('#fiche'), autres = TENUES.filter(x => x.id !== id && x.o.some(o => t.o.includes(o))).slice(0, 6);
-  $('#ficheCorps').innerHTML = `<div class="duo"><div class="scene${t.coupe ? ' coupe' : ''}" style="--f:${t.fond || '#eceae8'}">${t.video ? `<video src="${B}vid/${id}.mp4" poster="${B}p/${id}.webp" muted loop playsinline ${calme ? 'controls' : 'autoplay'}></video>` : image(t, 1)}<button class="loupe" type="button" aria-pressed="false" aria-label="Agrandir le tissu"><img src="${B}img/t${id}.webp" alt="Détail du tissu"></button></div>
+  $('#ficheCorps').innerHTML = `<div class="duo"><div class="scene${t.coupe ? ' coupe' : ''}" style="--f:${t.fond || '#eceae8'}">${t.video ? `<video src="${B}vid/${id}.mp4" poster="${B}p/${id}.webp" muted loop playsinline ${calme ? 'controls' : 'autoplay'}></video>` : image(t, 1)}</div>
     <div><div class="corps"><h2 id="ficheNom">${t.nom}</h2><strong class="tarif" data-prix="${TARIF}">${argent(TARIF)}</strong><p>${t.d}</p>
     <label for="taille">Votre taille habituelle</label><select id="taille"><option value="à conseiller">Je ne sais pas, conseillez-moi</option>${[36, 38, 40, 42, 44, 46, 48].map(n => `<option>${n}</option>`).join('')}</select>
     <button class="bouton large" type="button" data-ajoute="${id}">Ajouter au panier</button>

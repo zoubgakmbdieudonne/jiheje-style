@@ -155,3 +155,23 @@ input,select{width:100%;min-height:52px;padding:0 14px;border:1.500px solid rgba
 img[data-flou]{background-size:100% 100%;background-repeat:no-repeat}
 .vue video{opacity:0;transition:opacity .35s}.vue video.joue{opacity:1}
 .passage .cadre{position:relative}.passage .cadre>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.passage video{opacity:0;transition:opacity .4s}.passage video.joue{opacity:1}
+
+/* Photos toujours entières */
+.grille{display:flex;align-items:flex-start}.grille>div{flex:1;display:grid;gap:30px;align-content:start}
+.vue{aspect-ratio:auto}.vue .plein{position:static;height:auto;object-fit:contain}
+.rail{align-items:flex-start}.rail .carte,.aussi .rail .carte{width:auto}.rail .vue{width:auto}.rail .vue .plein{height:min(94vw,440px);width:auto;max-width:none}.aussi .rail .vue .plein{height:290px}.rail .infos{width:0;min-width:100%}
+.passage .cadre{aspect-ratio:9/16}.passage .cadre>*{object-fit:contain}
+.scene video,.scene .plein{object-fit:contain}.scene{background:#eceae8}
+/* Accueil : la photo entière dans son cadre, à côté du nom en tissu */
+.podium{height:auto;min-height:0;max-height:none;padding:92px var(--marge) 100px;display:grid;gap:18px}
+.lettres,.dame,.fiche-podium,.echantillons{position:static;inset:auto;height:auto;width:auto;padding:0}
+.lettres .long{display:block}.lettres .haut{display:none}
+.dame{position:relative;overflow:hidden;aspect-ratio:9/16;height:min(51svh,560px);margin:0 auto;border:6px solid #fff;pointer-events:none}
+.dame img{left:0;top:0;width:100%;height:100%;translate:none;filter:none;object-fit:cover}
+.fiche-podium{background:none}.echantillons{display:flex;gap:6px;justify-content:center}
+@media(min-width:1000px){
+ .podium{height:100svh;min-height:640px;max-height:1000px;padding:112px var(--marge) 40px;grid-template:auto 1fr auto/minmax(0,1fr) auto;gap:26px 6vw}
+ .lettres{grid-area:1/1;align-self:start;padding-top:4vh}.dame{grid-area:1/2/4/3;height:100%;margin:0}
+ .fiche-podium{grid-area:2/1;align-self:center}.fiche-podium .desc{display:block}.echantillons{grid-area:3/1;justify-content:flex-start}
+}
+.devise{white-space:nowrap;flex:none}@media(max-width:360px){.logo img{width:108px}}
