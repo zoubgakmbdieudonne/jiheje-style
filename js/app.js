@@ -33,7 +33,7 @@ const podium = $('#accueil'), dame = $('#dame'); let actif = 0, occupe = false, 
 {
   const place = (mot, x, y, k) => { const g = []; for (const l of mot) { g.push([l, x, y, k]); x += (LETTRES[l].w + 44) * k } return g };
   const dessin = (cl, w, h, ls) => `<svg class="${cl}" viewBox="0 0 ${w} ${h}"><defs>${['a', 'b'].map(n =>
-    `<pattern id="${cl}-${n}" patternUnits="userSpaceOnUse" width="760" height="760"><image href="img/m${PODIUM[0].id}.webp" width="760" height="760"/></pattern>`).join('')}
+    `<pattern id="${cl}-${n}" patternUnits="userSpaceOnUse" width="760" height="760"><rect width="760" height="760" fill="#b8295f"/><image href="img/m${PODIUM[0].id}.webp" width="760" height="760"/></pattern>`).join('')}
     ${ls.map((_, i) => `<clipPath id="${cl}-c${i}"><rect class="volet" x="-5" y="0" width="700" height="700" transform="scale(1 0)"/></clipPath>`).join('')}</defs>
     ${ls.map(([l, x, y, k], i) => `<g transform="translate(${x} ${y}) scale(${k})"><g class="lettre"><path d="${LETTRES[l].d}" fill="url(#${cl}-a)"/><path d="${LETTRES[l].d}" fill="url(#${cl}-b)" clip-path="url(#${cl}-c${i})"/><path class="couture" d="${LETTRES[l].c}"/></g></g>`).join('')}</svg>`;
   $('#lettres').innerHTML = dessin('long', 2846, 700, place('JIHEJE', 0, 0, 1)) + dessin('haut', 1472, 1520, [...place('JIH', 0, 0, 1.107), ...place('EJE', 0, 820, 1)]);
