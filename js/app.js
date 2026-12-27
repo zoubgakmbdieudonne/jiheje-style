@@ -41,23 +41,23 @@ const podium = $('#accueil'), dame = $('#dame'); let actif = 0, occupe = false, 
 {
   const place = (mot, x, y, k) => { const g = []; for (const l of mot) { g.push([l, x, y, k]); x += (LETTRES[l].w + 44) * k } return g };
   const dessin = (cl, w, h, ls) => `<svg class="${cl}" viewBox="0 0 ${w} ${h}"><defs>${['a', 'b'].map(n =>
-    `<pattern id="${cl}-${n}" patternUnits="userSpaceOnUse" width="760" height="760"><rect width="760" height="760" fill="#b8295f"/><image href="img/m${PODIUM[0].id}.webp" width="760" height="760"/></pattern>`).join('')}
+    `<pattern id="${cl}-${n}" patternUnits="userSpaceOnUse" width="760" height="760"><rect width="760" height="760" fill="#b8295f"/><image href="${B}img/m${PODIUM[0].id}.webp" width="760" height="760"/></pattern>`).join('')}
     ${ls.map((_, i) => `<clipPath id="${cl}-c${i}"><rect class="volet" x="-5" y="0" width="700" height="700" transform="scale(1 0)"/></clipPath>`).join('')}</defs>
     ${ls.map(([l, x, y, k], i) => `<g transform="translate(${x} ${y}) scale(${k})"><g class="lettre"><path d="${LETTRES[l].d}" fill="url(#${cl}-a)"/><path d="${LETTRES[l].d}" fill="url(#${cl}-b)" clip-path="url(#${cl}-c${i})"/><path class="couture" d="${LETTRES[l].c}"/></g></g>`).join('')}</svg>`;
   $('#lettres').innerHTML = dessin('long', 2846, 700, place('JIHEJE', 0, 0, 1)) + dessin('haut', 1472, 1520, [...place('JIH', 0, 0, 1.107), ...place('EJE', 0, 820, 1)]);
 }
-$('#echantillons').innerHTML = PODIUM.map((p, i) => `<button type="button" aria-pressed="${!i}" data-pas="${i}" aria-label="${tenue(p.id).nom}"><img src="p/t${p.id}.webp" alt=""><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/></svg></button>`).join('');
+$('#echantillons').innerHTML = PODIUM.map((p, i) => `<button type="button" aria-pressed="${!i}" data-pas="${i}" aria-label="${tenue(p.id).nom}"><img src="${B}p/t${p.id}.webp" alt=""><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/></svg></button>`).join('');
 /* Les tenues à la une se préparent une par une, après la première */
 const pretes = {}, preparer = n => pretes[n] ||= Promise.all(['L', 'm'].map(k => { const i = new Image(); i.src = `${B}img/${k}${PODIUM[n].id}.webp`; return i.decode().catch(() => {}) })).then(() => { pretes[n].fini = true });
-addEventListener('load', async () => { for (let n = 1; n < PODIUM.length; n++) { await new Promise(f => setTimeout(f, 1500)); if (scrollY < innerHeight) await preparer(n) } });
+addEventListener('load', async () => { for (let n = 1; n < PODIUM.length; n++) { await new Promise(f => setTimeout(f, 700)); if (scrollY < innerHeight) await preparer(n) } });
 
 const montrer = n => {
   n = (n + PODIUM.length) % PODIUM.length; if (n === actif || occupe) return;
   const sens = n > actif ? 1 : -1, p = PODIUM[n], t = tenue(p.id), avant = $('img', dame), apres = new Image();
-  actif = n; occupe = true; apres.src = `img/L${p.id}.webp`; apres.alt = t.nom + ', porté';
+  actif = n; occupe = true; apres.src = `${B}img/L${p.id}.webp`; apres.alt = t.nom + ', porté';
   $$('#echantillons button').forEach((b, i) => b.setAttribute('aria-pressed', i === n));
-  $$('[id$="-b"] image').forEach(i => i.setAttribute('href', `img/m${p.id}.webp`));
-  const fin = () => { $$('[id$="-a"] image').forEach(i => i.setAttribute('href', `img/m${p.id}.webp`)); gsap.set('.volet', { attr: { transform: 'scale(1 0)' } }); avant.remove(); occupe = false };
+  $$('[id$="-b"] image').forEach(i => i.setAttribute('href', `${B}img/m${p.id}.webp`));
+  const fin = () => { $$('[id$="-a"] image').forEach(i => i.setAttribute('href', `${B}img/m${p.id}.webp`)); gsap.set('.volet', { attr: { transform: 'scale(1 0)' } }); avant.remove(); occupe = false };
   const lancer = () => {
     dame.append(apres); $('meta[name=theme-color]').content = p.fond;
     const ecrire = () => { $('#textePodium h2').textContent = t.nom; $('#textePodium .desc').textContent = t.d };
@@ -111,7 +111,7 @@ const animer = () => { if (!calme) gsap.from('#grille .carte', { y: 40, opacity:
 $('#types').onclick = e => { const b = e.target.closest('button'); if (b) { type = b.dataset.type; if (!type) teinte = ''; rayon(); animer() } };
 $('#teintes').onclick = e => { const b = e.target.closest('button'); if (b) { teinte = teinte === b.dataset.teinte ? '' : b.dataset.teinte; rayon(); animer() } };
 $('#toutVoir').onclick = () => { type = teinte = ''; rayon(); animer() };
-$('#grille').addEventListener('pointerover', e => { const v = e.target.closest('.vue'); if (!v || v.contains(e.relatedTarget)) return; const r = v.getBoundingClientRect(); v.style.setProperty('--x', e.clientX - r.left + 'px'); v.style.setProperty('--y', e.clientY - r.top + 'px'); if (survol && !lent && e.pointerType === 'mouse') { const t = tenue(v.dataset.tenue); if (!v.dataset.riche) { v.dataset.riche = 1; if (t.video) v.insertAdjacentHTML('beforeend', `<video src="${B}vid/${t.id}.mp4" muted loop playsinline></video>`); else if (!t.cadre) v.insertAdjacentHTML('afterbegin', `<img class="matiere" src="img/t${t.id}.webp" alt="">`) } if (!calme) $('video', v)?.play().catch(() => {}) } });
+$('#grille').addEventListener('pointerover', e => { const v = e.target.closest('.vue'); if (!v || v.contains(e.relatedTarget)) return; const r = v.getBoundingClientRect(); v.style.setProperty('--x', e.clientX - r.left + 'px'); v.style.setProperty('--y', e.clientY - r.top + 'px'); if (survol && !lent && e.pointerType === 'mouse') { const t = tenue(v.dataset.tenue); if (!v.dataset.riche) { v.dataset.riche = 1; if (t.video) v.insertAdjacentHTML('beforeend', `<video src="${B}vid/${t.id}.mp4" muted loop playsinline></video>`); else if (!t.cadre) v.insertAdjacentHTML('afterbegin', `<img class="matiere" src="${B}img/t${t.id}.webp" alt="">`) } if (!calme) $('video', v)?.play().catch(() => {}) } });
 $('#grille').addEventListener('pointerout', e => { const v = e.target.closest('.vue'); if (v && !v.contains(e.relatedTarget)) $('video', v)?.pause() });
 
 /* ---------- Moments ---------- */
@@ -123,7 +123,7 @@ $('#choix').onclick = e => { const b = e.target.closest('button'); if (!b) retur
 let retour = '';
 const ouvrirTenue = id => {
   const t = tenue(id), f = $('#fiche'), autres = TENUES.filter(x => x.id !== id && x.o.some(o => t.o.includes(o))).slice(0, 6);
-  $('#ficheCorps').innerHTML = `<div class="duo"><div class="scene${t.coupe ? ' coupe' : ''}" style="--f:${t.fond || '#eceae8'}">${t.video ? `<video src="${B}vid/${id}.mp4" poster="${B}p/${id}.webp" muted loop playsinline ${calme ? 'controls' : 'autoplay'}></video>` : image(t, 1)}<button class="loupe" type="button" aria-pressed="false" aria-label="Agrandir le tissu"><img src="img/t${id}.webp" alt="Détail du tissu"></button></div>
+  $('#ficheCorps').innerHTML = `<div class="duo"><div class="scene${t.coupe ? ' coupe' : ''}" style="--f:${t.fond || '#eceae8'}">${t.video ? `<video src="${B}vid/${id}.mp4" poster="${B}p/${id}.webp" muted loop playsinline ${calme ? 'controls' : 'autoplay'}></video>` : image(t, 1)}<button class="loupe" type="button" aria-pressed="false" aria-label="Agrandir le tissu"><img src="${B}img/t${id}.webp" alt="Détail du tissu"></button></div>
     <div><div class="corps"><h2 id="ficheNom">${t.nom}</h2><strong class="tarif" data-prix="${TARIF}">${argent(TARIF)}</strong><p>${t.d}</p>
     <label for="taille">Votre taille habituelle</label><select id="taille"><option value="à conseiller">Je ne sais pas, conseillez-moi</option>${[36, 38, 40, 42, 44, 46, 48].map(n => `<option>${n}</option>`).join('')}</select>
     <button class="bouton large" type="button" data-ajoute="${id}">Ajouter au panier</button>
