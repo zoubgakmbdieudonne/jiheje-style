@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Jiheje Style, prêt-à-porter dame</title>
+<meta name="description" content="Ensembles, drapés, vestes et gilets pour femmes. Choisissez votre tenue en ligne et commandez sur WhatsApp. Livraison en Côte d'Ivoire et à l'international.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6c3d3">
+<meta property="og:title" content="Jiheje Style, prêt-à-porter dame">
+<meta property="og:description" content="Les tenues Jiheje Style, portées, filmées et prêtes à commander.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jiheje.extraxiumdigital.com/">
+<meta property="og:image" content="https://jiheje.extraxiumdigital.com/img/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jiheje.extraxiumdigital.com/">
+<link rel="icon" href="img/icone.png">
+<link rel="preload" href="font/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/L6682.webp" as="image">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="saut" href="#boutique">Aller à la boutique</a>
+
+<header class="tete" id="tete">
+  <a class="logo" href="#accueil" aria-label="Jiheje Style, accueil"><img src="img/logo.webp" width="1556" height="598" alt="Jiheje Style, prêt-à-porter dame"></a>
+  <nav class="menu" aria-label="Sections">
+    <a href="#defile">Le défilé</a><a href="#boutique">La boutique</a><a href="#moments">Vos moments</a><a href="#commander">Commander</a>
+  </nav>
+  <div class="outils">
+    <button class="devise" id="devise" type="button" aria-label="Changer de devise"><span data-dev="f">F CFA</span><span data-dev="e">€</span></button>
+    <button class="rond" type="button" data-ouvre="favoris" aria-label="Mes favoris"><svg viewBox="0 0 24 24"><path d="M12 20.5C5 15.8 2.8 12.3 2.8 8.9A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9.2 2.3c0 3.4-2.2 6.9-9.2 11.6Z"/></svg><b class="nb" data-nb="favoris"></b></button>
+    <button class="rond" type="button" data-ouvre="panier" aria-label="Mon panier"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Zm3.5 0V6.5a3.5 3.5 0 0 1 7 0V8"/></svg><b class="nb" data-nb="panier"></b></button>
+  </div>
+</header>
+
+<main>
+<section class="podium" id="accueil" aria-roledescription="carrousel" aria-label="Tenues à la une">
+  <h1 class="cache">Jiheje Style, prêt-à-porter dame</h1>
+  <div class="lettres" id="lettres" aria-hidden="true"></div>
+  <div class="dame" id="dame"><img src="img/L6682.webp" alt="Ensemble fuchsia à foulard, porté" width="574" height="1453" fetchpriority="high"></div>
+  <div class="fiche-podium">
+    <div class="texte-podium" id="textePodium" aria-live="polite">
+      <h2>Ensemble fuchsia à foulard</h2>
+      <p class="desc">Un fuchsia lumineux à motifs, un foulard noué au col et des manches courtes.</p>
+    </div>
+    <div class="actions"><button class="bouton" id="voirPodium" type="button">Voir la tenue</button><strong class="tarif" id="tarifPodium"></strong></div>
+  </div>
+  <div class="echantillons" id="echantillons" role="group" aria-label="Choisir une tenue par son tissu"></div>
+</section>
+
+<section class="defile" id="defile">
+  <div class="titre-ligne">
+    <h2>Le défilé</h2>
+    <p>Les tenues portées, filmées, sans retouche de couleur.</p>
+    <div class="fleches"><button type="button" class="rond clair" id="defPrec" aria-label="Tenues précédentes"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="rond clair" id="defSuiv" aria-label="Tenues suivantes"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <div class="piste" id="piste" tabindex="0" aria-label="Vidéos des tenues"></div>
+</section>
+
+<section class="tissu" id="tissu">
+  <div class="rouleau"><img src="img/soie.webp" alt="Gros plan sur le tissu de l'ensemble drapé bleu et rose" width="1400" height="1400" loading="lazy"></div>
+  <div class="mots"><p>Chaque tenue commence par un tissu.</p><button class="bouton blanc" type="button" data-tenue="9109">Voir la tenue de ce tissu</button></div>
+</section>
+
+<section class="boutique" id="boutique">
+  <svg class="fil" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 96C160 10 300 170 480 100S760 20 930 92s300 74 530-20"/></svg>
+  <div class="titre-ligne"><h2>La boutique</h2><p id="compte" aria-live="polite"></p></div>
+  <div class="filtres">
+    <div class="types" id="types" role="group" aria-label="Filtrer par coupe"></div>
+    <div class="teintes" id="teintes" role="group" aria-label="Filtrer par couleur de tissu"></div>
+  </div>
+  <div class="grille" id="grille"></div>
+  <div class="vide" id="vide" hidden><p>Aucune tenue ne réunit ces deux choix pour le moment.</p><button class="bouton" type="button" id="toutVoir">Voir toutes les tenues</button></div>
+</section>
+
+<section class="moments" id="moments">
+  <h2>Où allez-vous ?</h2>
+  <div class="choix" id="choix" role="tablist" aria-label="Moments"></div>
+  <div class="reponse" id="reponse" role="tabpanel"></div>
+</section>
+
+<section class="commander" id="commander">
+  <h2>Commander, simplement</h2>
+  <ol>
+    <li><h3>Vous choisissez</h3><p>Ajoutez vos tenues au panier et indiquez votre taille habituelle.</p></li>
+    <li><h3>Vous envoyez</h3><p>La commande part sur WhatsApp, déjà écrite. Vous n'avez rien à recopier.</p></li>
+    <li><h3>On confirme</h3><p>Nous vérifions avec vous la taille, la disponibilité et la livraison avant tout paiement.</p></li>
+  </ol>
+  <svg class="fil" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 60C120 150 260 20 440 84s320 70 500 4 300-60 520 40"/></svg>
+  <p class="livraison">Livraison en Côte d'Ivoire et à l'international.</p>
+</section>
+</main>
+
+<footer class="pied">
+  <img src="img/logo-nuit.webp" width="1556" height="598" alt="Jiheje Style" loading="lazy">
+  <div class="cols">
+    <p class="devise-marque">One Brand, One Style.</p>
+    <ul>
+      <li><a href="https://wa.me/2250709450269">WhatsApp : +225 07 09 45 02 69</a></li>
+      <li><a href="https://www.facebook.com/jihejestyle">Facebook : Jiheje Style</a></li>
+      <li><a href="https://www.instagram.com/jiheje_style">Instagram : jiheje_style</a></li>
+    </ul>
+    <ul><li><a href="#defile">Le défilé</a></li><li><a href="#boutique">La boutique</a></li><li><a href="#moments">Vos moments</a></li><li><a href="#commander">Commander</a></li></ul>
+  </div>
+</footer>
+
+<nav class="bas" aria-label="Accès rapide">
+  <a href="#accueil"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg>Accueil</a>
+  <a href="#boutique"><svg viewBox="0 0 24 24"><path d="M4 9h16v11H4zM3 9l2-5h14l2 5M9 20v-6h6v6"/></svg>Boutique</a>
+  <button type="button" data-ouvre="favoris"><svg viewBox="0 0 24 24"><path d="M12 20.5C5 15.8 2.8 12.3 2.8 8.9A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9.2 2.3c0 3.4-2.2 6.9-9.2 11.6Z"/></svg>Favoris<b class="nb" data-nb="favoris"></b></button>
+  <button type="button" data-ouvre="panier"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Zm3.500 0V6.500a3.500 3.500 0 0 1 7 0V8"/></svg>Panier<b class="nb" data-nb="panier"></b></button>
+</nav>
+
+<dialog class="fiche" id="fiche" aria-labelledby="ficheNom"><button class="fermer" type="button" data-ferme aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div id="ficheCorps"></div></dialog>
+<dialog class="tiroir" id="favoris" aria-labelledby="favTitre"><button class="fermer" type="button" data-ferme aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h2 id="favTitre">Mes favoris</h2><div id="favCorps"></div></dialog>
+<dialog class="tiroir" id="panier" aria-labelledby="panTitre"><button class="fermer" type="button" data-ferme aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h2 id="panTitre">Mon panier</h2>
+  <div id="panCorps"></div>
+  <form id="commande" novalidate>
+    <p class="total"><span>Total, hors livraison</span><strong id="total"></strong></p>
+    <label for="cNom">Votre nom</label><input id="cNom" name="nom" autocomplete="name" required>
+    <label for="cVille">Ville et pays de livraison</label><input id="cVille" name="ville" autocomplete="address-level2" placeholder="Abidjan, Côte d'Ivoire" required>
+    <p class="erreur" id="erreur" role="alert"></p>
+    <a class="bouton large" id="envoyer" href="https://wa.me/2250709450269">Envoyer ma commande sur WhatsApp</a>
+    <p class="note">Rien n'est payé ici. Nous confirmons d'abord la taille et la disponibilité avec vous.</p>
+  </form>
+</dialog>
+<div class="annonce" id="annonce" role="status"></div>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lettres.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
